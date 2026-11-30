@@ -5,9 +5,11 @@ import java.util.List;
 
 public class Deck {
     private Card card;
-    private List<Card> deck;
+    private List<Card> deck = createDeck();
+
     public Deck(){
-        this.deck = createDeck();
+        deck = createShuffleDeck();
+        printDeck(4);
     }
 
     public List<Card> createDeck(){
@@ -35,7 +37,7 @@ public class Deck {
         }
     }
 
-    public List<Card> shuffleDeck(){
+    public List<Card> createShuffleDeck(){
         Collections.shuffle(deck);
         return deck;
     }
@@ -46,5 +48,12 @@ public class Deck {
         }else{
             System.out.println("This deck is empty");
         }
+    }
+
+    public Card dealCard(){
+        if(!deck.isEmpty()){
+            return deck.remove(0);
+        }
+        return null;
     }
 }

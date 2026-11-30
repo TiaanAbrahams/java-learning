@@ -1,37 +1,35 @@
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.*;
 
 public class PokerGame {
     private List<Card> river;
-    private List<Card> activeDeck;
-    private Player player;
+    private Player player = new Player("Tiaan");
     private Deck deck;
-    private Card card;
 
 
-
-    public PokerGame(){
+    public PokerGame() {
         this.river = new ArrayList<>();
         this.deck = new Deck();
-        this.activeDeck = createDeck();
     }
 
-    public List<Card> createDeck(){
-        return deck.shuffleDeck();
-    }
+    public List<Card> dealRiver() {
+        for (int i = 0; i < 8; i++) {
+            if (i == 0 || i == 3 || i == 5) {//Burnt Cards
+                deck.dealCard();
 
-    public void dealRiver(){
-        for(int i = 0; i < 7; i++){
-            if(i == 3 ||i == 5){
-                continue;
-
-            }else {
-                river.add(activeDeck.get(i));
-                System.out.println(activeDeck.get(i));
-
+            } else {
+                river.add(deck.dealCard());
             }
-
         }
+        System.out.println("River: " + river.toString());
+        return river;
+    }
+
+    public void dealCards(){
+        player.addCardToHand(deck.dealCard());
+        player.addCardToHand(deck.dealCard());
+        player.showHand();
     }
 }

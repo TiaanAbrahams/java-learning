@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class Player {
@@ -7,13 +8,17 @@ public class Player {
 
     public Player(String name){
         this.name = name;
+        this.hand = new ArrayList<>();
     }
 
-    public void addCardToHand(Card card){
-        if(hand.size() < 3){
+    public Boolean addCardToHand(Card card){
+        if(hand.size() < 2){
             hand.add(card);
-        }else {
-            System.out.println("Player already has 2 cards");
         }
+        return hand.size() == 2;
+    }
+
+    public void showHand(){
+        System.out.println("Player: " + name + " " +hand.toString());
     }
 }
