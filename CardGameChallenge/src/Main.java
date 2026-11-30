@@ -7,11 +7,12 @@ public class Main {
         boolean whileLoopValue = true;
 
         while (whileLoopValue){
-            System.out.println("Please enter Start to Start a game or Exit to Exit the game");
+            System.out.println("Please enter Start or Exit");
             String value = scanner.next();
             value = value.toUpperCase();
 
             switch (value){
+
                 case "EXIT" -> {
                     whileLoopValue = false;
                     System.out.println("Exiting the game!");
@@ -19,6 +20,19 @@ public class Main {
                 }
                 case "START" ->{
                     PokerGame newGame = new PokerGame();
+                    System.out.println("Enter player names");
+                    String name = null;
+                    int count = 1;
+                    scanner.nextLine();
+                    while (true){
+                        System.out.println("Enter player no " + count++);
+                        name = scanner.nextLine();
+
+                        if(name.equals("q")){
+                            break;
+                        }
+                        newGame.addPlayer(name);
+                    }
                     newGame.dealCards();
                     newGame.dealRiver();
                     break;

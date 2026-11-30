@@ -5,10 +5,17 @@ import java.util.*;
 
 public class PokerGame {
     private List<Card> river;
-    private Player player = new Player("Tiaan");
+    private List<Player> players = new ArrayList<>();
     private Deck deck;
 
+    public void addPlayer(String name){
+        if(players.size() < 10){
+            players.add(new Player(name));
+        }else {
+            System.out.println("The game is full");
+        }
 
+    }
     public PokerGame() {
         this.river = new ArrayList<>();
         this.deck = new Deck();
@@ -28,8 +35,14 @@ public class PokerGame {
     }
 
     public void dealCards(){
-        player.addCardToHand(deck.dealCard());
-        player.addCardToHand(deck.dealCard());
-        player.showHand();
+        if(!players.isEmpty()){
+            for (Player p: players){
+                p.addCardToHand(deck.dealCard());
+                p.addCardToHand(deck.dealCard());
+                p.showHand();
+            }
+        }else{
+            System.out.println("Please add players to the game!");
+        }
     }
 }
