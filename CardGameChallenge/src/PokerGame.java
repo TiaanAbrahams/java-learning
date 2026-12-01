@@ -7,7 +7,6 @@ public class PokerGame {
     private List<Card> river;
     private List<Player> players = new ArrayList<>();
     private Deck deck;
-
     public void addPlayer(String name){
         if(players.size() < 10){
             players.add(new Player(name));
@@ -44,5 +43,41 @@ public class PokerGame {
         }else{
             System.out.println("Please add players to the game!");
         }
+    }
+
+    public String getWinner(){
+        Player winner = null;
+        Card playerCard1;
+        Card playerCard2;
+        int highestScore = 0;
+
+        for(Player player: players){
+            playerCard1 = player.getHand().get(0);
+            playerCard2 = player.getHand().get(1);
+
+            String[] pairs = getPairs(playerCard1, playerCard2).split(",");
+            int pair = Integer.valueOf(pairs[0]) + Integer.valueOf(pairs[1]);
+
+            System.out.println("Pairs = " + pair);
+
+            if(pair > highestScore){
+                pair = highestScore;
+                winner = player;
+            }
+        }
+        return highestScore == 0? "THE GAME IS A DRAW": winner.showHand();
+    }
+
+    private String getPairs(Card card_1, Card card_2){
+        int card1 = 0, card2 = 0;
+
+        List<Integer> riverRankList = new ArrayList<>();
+        for(Card card: river){
+            riverRankList.add(card.rank());
+        }
+        card1 = Collections.frequency(riverRankList,card_1.rank());
+        card2 = Collections.frequency(riverRankList,card_2.rank());
+
+        return String.format("%d,%d", card1, card2);
     }
 }

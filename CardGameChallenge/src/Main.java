@@ -28,13 +28,14 @@ public class Main {
                         System.out.println("Enter player no " + count++);
                         name = scanner.nextLine();
 
-                        if(name.equals("q")){
+                        if(name.equalsIgnoreCase("q")){
                             break;
                         }
                         newGame.addPlayer(name);
                     }
                     newGame.dealCards();
                     newGame.dealRiver();
+                    System.out.println(newGame.getWinner());
                     break;
                 }
             }

@@ -16,7 +16,11 @@ public class Player {
         }
     }
 
-    public void showHand(){
-        System.out.println("Player: " + name + " " +hand.toString());
+    public List<Card> getHand(){
+        return hand;
+    }
+
+    public String showHand(){
+        return name + " " + hand.toString();
     }
 }
