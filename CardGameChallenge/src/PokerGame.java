@@ -49,6 +49,9 @@ public class PokerGame {
         Player winner = null;
         Card playerCard1;
         Card playerCard2;
+        int topScore;
+        ArrayList<Integer> scores = new ArrayList<>();
+
         int highestScore = 0;
 
         for(Player player: players){
@@ -58,15 +61,19 @@ public class PokerGame {
             String[] pairs = getPairs(playerCard1, playerCard2).split(",");
             int pair = Integer.valueOf(pairs[0]) + Integer.valueOf(pairs[1]);
 
-            System.out.println("Pairs = " + pair);
-
-            if(pair > highestScore){
-                pair = highestScore;
-                System.out.println("HighScore value: " + highestScore);
-                winner = player;
-            }
+            System.out.println("Pair = " + pair);
+            scores.add(pair);
         }
-        return highestScore == 0? "THE GAME IS A DRAW": winner.showHand();
+        topScore = Collections.max(scores);
+
+        if(Collections.frequency(scores, topScore)> 1){
+            System.out.println("More than 2 players have the same score");
+
+        }else{
+            winner = players.get(scores.indexOf(topScore));
+        }
+
+        return winner == null? "THE GAME IS A DRAW": winner.showHand();
     }
 
     private String getPairs(Card card_1, Card card_2){
