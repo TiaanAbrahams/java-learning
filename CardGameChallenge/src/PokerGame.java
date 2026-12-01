@@ -62,6 +62,7 @@ public class PokerGame {
 
             if(pair > highestScore){
                 pair = highestScore;
+                System.out.println("HighScore value: " + highestScore);
                 winner = player;
             }
         }
